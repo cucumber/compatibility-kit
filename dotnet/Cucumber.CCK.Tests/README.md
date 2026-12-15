@@ -45,7 +45,7 @@ The test project references `Cucumber.CCK` as a PackageReference:
 <PackageReference Include="Cucumber.CCK" Version="27.0.0" />
 ```
 
-When restored, NuGet finds this package in the local folder and copies the contentFiles to the test output directory at `bin/Release/net8.0/devkit/samples/`.
+When restored, NuGet finds this package in the local folder and copies the contentFiles to the test output directory at `bin/Release/net10.0/cck/samples/`.
 
 ### 3. Tests
 
@@ -87,4 +87,4 @@ The tests ensure that consumers of the Cucumber.CCK package will receive:
 - All .ndjson message files
 - All supporting files (.ts, images, etc.)
 
-And that these files are automatically copied to their output directory at `devkit/samples/` when they build their project.
+And that these files are automatically copied to their output directory at `cck/samples/` when they build their project.

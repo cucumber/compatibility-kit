@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
+### Changed
+- [.NET] Test project now uses .NET 10, as .NET 8 is out of support. ([#317](https://github.com/cucumber/compatibility-kit/pull/317))
 
 ## [31.0.2] - 2026-11-27
 ### Fixed
