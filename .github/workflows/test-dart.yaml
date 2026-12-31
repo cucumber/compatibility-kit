@@ -1,0 +1,58 @@
+name: Dart Test
+
+permissions: {}
+
+on:
+  push:
+    branches:
+      - main
+      - renovate/**
+    paths:
+      - dart/**
+      - devkit/**
+      - .github/**
+  pull_request:
+    branches:
+      - main
+    paths:
+      - dart/**
+      - devkit/**
+      - .github/**
+
+jobs:
+  test-dart:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        dart: ["3.9.0", "3.14.0"]
+        include:
+          - os: windows-latest
+            dart: "3.14.0"
+          - os: macos-latest
+            dart: "3.14.0"
+    defaults:
+      run:
+        working-directory: dart
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26.x'
+          package-manager-cache: false
+      - uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1.9.0
+        with:
+          sdk: ${{ matrix.dart }}
+      - name: Copy the samples to dart/features
+        working-directory: devkit
+        run: |
+          npm ci
+          npm run copy-to:dart
+      - run: dart pub get --enforce-lockfile
+      - run: dart format --output=none --set-exit-if-changed .
+      - run: dart analyze --fatal-infos
+      - run: dart run coverage:test_with_coverage --fail-under 100 -- --test-randomize-ordering-seed=random
+      - run: dart pub publish --dry-run

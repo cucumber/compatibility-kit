@@ -10,8 +10,9 @@ extend the kit, or to update it after the protocol has been changed.
 
 ## The packages
 
-At the moment, there are two packages: a NPM one, and a Ruby gem.
+Each package bundles the samples for use with a Cucumber implementation.
 
+- The [Dart package](./dart/) provides sample lookup and reads reference messages as Dart objects.
 - The [NPM package](./javascript/) bundles the features and NDJSON lines and expects step definitions
   implemented in TypeScript for whatever the consumer is
 - The [Ruby gem](./ruby) bundles the features and NDJSON lines and expects step definitions

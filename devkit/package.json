@@ -6,7 +6,8 @@
   "type": "module",
   "main": "src/index.ts",
   "scripts": {
-    "copy-samples": "npm run copy-to:javascript && npm run copy-to:ruby",
+    "copy-samples": "npm run copy-to:javascript && npm run copy-to:ruby && npm run copy-to:dart",
+    "copy-to:dart": "shx rm -rf ../dart/features && shx cp -r samples ../dart/features && shx rm -f \"../dart/features/**/*.ts\"",
     "copy-to:javascript": "shx cp -r samples/* ../javascript/features",
     "copy-to:ruby": "shx cp -r samples/* ../ruby/features && rm -rf ../ruby/features/**/*.ts",
     "copy-to:python": "shx cp -r samples/* ../python/src/cucumber_compatibility_kit/features && rm -rf ../python/src/cucumber_compatibility_kit/features/**/*.ts",
