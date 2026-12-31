@@ -1,7 +1,0 @@
-test/
-pubspec.lock
-CONTRIBUTING.md
-doc/
-build/
-coverage/
-**/.gitattributes
