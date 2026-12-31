@@ -5,9 +5,8 @@ change.
 
 ## Setup
 
-Install the supported [Dart SDK](https://dart.dev/get-dart) and
-[Node.js](https://nodejs.org/). Fetch the dependencies and copy the samples
-from this directory:
+Install the [Dart SDK](https://dart.dev/get-dart) and [Node.js](https://nodejs.org/).
+Run these commands from the `dart/` directory:
 
 ```sh
 dart pub get
@@ -19,7 +18,7 @@ Repeat the last command after changing the [samples](../devkit/samples).
 
 ## Verification
 
-Run these commands from the `dart/` directory before opening a pull request:
+Run these commands before opening a pull request:
 
 ```sh
 dart format --output=none --set-exit-if-changed .
