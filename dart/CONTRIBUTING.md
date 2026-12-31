@@ -6,7 +6,8 @@ change.
 ## Setup
 
 Install the supported [Dart SDK](https://dart.dev/get-dart) and
-[Node.js](https://nodejs.org/). Run these commands from the `dart/` directory:
+[Node.js](https://nodejs.org/). Fetch the dependencies and copy the samples
+from this directory:
 
 ```sh
 dart pub get
