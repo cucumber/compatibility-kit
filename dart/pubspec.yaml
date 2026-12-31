@@ -1,7 +1,5 @@
 name: cucumber_compatibility_kit
-description: >-
-  Cucumber Compatibility Kit for Dart. Feature files and reference messages
-  for testing Cucumber implementations and message consumers.
+description: Feature files and reference messages for testing Cucumber implementations.
 version: 0.1.0
 homepage: https://github.com/cucumber/compatibility-kit
 repository: https://github.com/cucumber/compatibility-kit
