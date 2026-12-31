@@ -6,23 +6,24 @@ import 'package:test/test.dart';
 void main() {
   final kit = CompatibilityKit();
 
-  test('bundles every devkit sample without TypeScript step definitions', () {
-    final source = Directory('../devkit/samples');
-    final files = source.listSync(recursive: true).whereType<File>();
-    final expected = files.where(
-      (file) =>
-          !file.path.endsWith('.ts') && !file.path.endsWith('.gitattributes'),
-    );
-    final bundled = Directory('features');
-    for (final file in expected) {
-      final relative = file.uri.path.substring(source.uri.path.length);
-      final copy = File.fromUri(bundled.uri.resolve(relative));
-      expect(copy.readAsBytesSync(), file.readAsBytesSync(), reason: relative);
+  test('bundles only the devkit samples and their assets', () {
+    Map<String, File> filesIn(Directory directory) => {
+      for (final file in directory.listSync(recursive: true).whereType<File>())
+        if (!file.path.endsWith('.gitattributes'))
+          file.uri.path.substring(directory.uri.path.length): file,
+    };
+
+    final expected = filesIn(Directory('../devkit/samples'))
+      ..removeWhere((path, _) => path.endsWith('.ts'));
+    final bundled = filesIn(Directory('features'));
+    expect(bundled.keys, unorderedEquals(expected.keys));
+    for (final path in expected.keys) {
+      expect(
+        bundled[path]!.readAsBytesSync(),
+        expected[path]!.readAsBytesSync(),
+        reason: path,
+      );
     }
-    expect(
-      bundled.listSync(recursive: true).where((f) => f.path.endsWith('.ts')),
-      isEmpty,
-    );
   });
 
   test('lists Gherkin and Markdown samples separately', () {

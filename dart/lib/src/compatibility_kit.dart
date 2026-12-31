@@ -13,12 +13,10 @@ final class CompatibilityKit {
   final List<Sample> samples;
 
   static List<Sample> _loadSamples() {
-    final library = Isolate.resolvePackageUriSync(
-      Uri.parse(
-        'package:cucumber_compatibility_kit/cucumber_compatibility_kit.dart',
-      ),
+    final lib = Isolate.resolvePackageUriSync(
+      Uri.parse('package:cucumber_compatibility_kit/'),
     )!;
-    final directory = Directory.fromUri(library.resolve('../features/'));
+    final directory = Directory.fromUri(lib.resolve('../features/'));
     final samples =
         directory
             .listSync()
@@ -30,14 +28,14 @@ final class CompatibilityKit {
     return List.unmodifiable(samples);
   }
 
-  /// Samples with plain text Gherkin features.
-  Iterable<Sample> get gherkin => samples.where(
-    (sample) => sample.features.any((file) => file.path.endsWith('.feature')),
-  );
+  /// Samples with `.feature` files.
+  Iterable<Sample> get gherkin => _withExtension('.feature');
 
   /// Samples with Markdown features.
-  Iterable<Sample> get markdown => samples.where(
-    (sample) => sample.features.any((file) => file.path.endsWith('.md')),
+  Iterable<Sample> get markdown => _withExtension('.md');
+
+  Iterable<Sample> _withExtension(String extension) => samples.where(
+    (sample) => sample.features.any((file) => file.path.endsWith(extension)),
   );
 
   /// Returns the sample named [name].
@@ -73,11 +71,11 @@ final class Sample {
       ..sort((a, b) => a.path.compareTo(b.path)),
   );
 
-  /// Extra command-line arguments for the run.
+  /// Extra command-line arguments for the run or an empty list.
   List<String> get arguments {
     final file = File.fromUri(directory.uri.resolve('$name.arguments.txt'));
     return file.existsSync()
-        ? file.readAsStringSync().trim().split(RegExp(r'\s+'))
+        ? file.readAsStringSync().trim().split(' ')
         : const [];
   }
 
