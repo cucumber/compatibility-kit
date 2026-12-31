@@ -6,9 +6,9 @@ The [Cucumber Compatibility Kit](https://github.com/cucumber/compatibility-kit)
 helps you verify that a Cucumber implementation emits the expected
 [Cucumber Messages](https://github.com/cucumber/messages).
 
-This package bundles Gherkin and Markdown features and reads their reference
-messages as [`cucumber_messages`](https://pub.dev/packages/cucumber_messages)
-envelopes.
+This package bundles Gherkin and Markdown features with reference messages.
+Read the [`cucumber_messages`](https://pub.dev/packages/cucumber_messages)
+envelopes in their original order or simulate parallel execution.
 
 See the [example](https://github.com/cucumber/compatibility-kit/blob/main/dart/example/main.dart)
 for reading a feature and its reference messages.
