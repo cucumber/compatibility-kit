@@ -18,7 +18,7 @@ Repeat the last command after changing the [samples](../devkit/samples).
 
 ## Verification
 
-Run these commands before opening a pull request:
+Run these commands from the `dart/` directory before opening a pull request:
 
 ```sh
 dart format --output=none --set-exit-if-changed .
